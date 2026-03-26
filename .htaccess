@@ -1,0 +1,17 @@
+Options -Indexes
+ServerSignature Off
+
+RewriteEngine On
+
+RewriteBase /
+
+RewriteRule ^config/ - [F,L]
+RewriteRule ^includes/ - [F,L]
+
+RewriteRule ^admin$ admin/index.php [L,QSA]
+RewriteRule ^admin/([a-zA-Z0-9_/-]+)$ admin/router.php?path=$1 [L,QSA]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !^/admin
+RewriteRule ^(.+)$ index.php?route=$1 [L,QSA]
